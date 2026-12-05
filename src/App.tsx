@@ -307,17 +307,17 @@ function App() {
 
             {/* THE THREE PHONES (Angled Left, Center Hero, Angled Right) */}
             <div className="phones-triple-container">
-              {/* Left Phone (Find Stations screen - 3.png) */}
+              {/* Left Phone (Find Fuel Near You - left-image.jpg) */}
               <div className="phone-wrapper phone-left">
                 <div className="phone-frame">
                   <div className="phone-island">
                     <span className="island-lens" />
                   </div>
-                  <img src="/3.png" alt="Find Stations" className="phone-screen-img" />
+                  <img src="/left-image.jpg" alt="Find Stations" className="phone-screen-img" />
                 </div>
               </div>
 
-              {/* Center Phone (Hero Dashboard - 1.png) */}
+              {/* Center Phone (Hero Dashboard - center-image.jpg) */}
               <div className="phone-wrapper phone-center">
                 <div className="phone-frame center-frame">
                   <div className="phone-status-bar">
@@ -331,17 +331,17 @@ function App() {
                       <span className="icon-battery" />
                     </div>
                   </div>
-                  <img src="/1.png" alt="PumpQ App Dashboard" className="phone-screen-img" />
+                  <img src="/center-image.jpg" alt="PumpQ App Dashboard" className="phone-screen-img" />
                 </div>
               </div>
 
-              {/* Right Phone (Flash Deals screen - 2.png) */}
+              {/* Right Phone (Station Map - right-image.jpg) */}
               <div className="phone-wrapper phone-right">
                 <div className="phone-frame">
                   <div className="phone-island">
                     <span className="island-lens" />
                   </div>
-                  <img src="/2.png" alt="Amazing Deals" className="phone-screen-img" />
+                  <img src="/right-image.jpg" alt="Station Map" className="phone-screen-img" />
                 </div>
               </div>
             </div>
