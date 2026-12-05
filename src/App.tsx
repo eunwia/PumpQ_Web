@@ -146,9 +146,6 @@ function App() {
                 onClick={() => setMobilePhone('left')}
               >
                 <div className="phone-frame">
-                  <div className="phone-island">
-                    <span className="island-lens" />
-                  </div>
                   <img src="/left-image.jpg" alt="Nearby station prices" className="phone-screen-img" />
                 </div>
               </div>
@@ -159,17 +156,6 @@ function App() {
                 onClick={() => setMobilePhone('center')}
               >
                 <div className="phone-frame center-frame">
-                  <div className="phone-status-bar">
-                    <span className="status-time">9:41</span>
-                    <div className="phone-island">
-                      <span className="island-lens" />
-                    </div>
-                    <div className="status-icons">
-                      <span className="icon-bar" />
-                      <span className="icon-wifi" />
-                      <span className="icon-battery" />
-                    </div>
-                  </div>
                   <img src="/center-image.jpg" alt="PumpQ dashboard" className="phone-screen-img" />
                 </div>
               </div>
@@ -180,9 +166,6 @@ function App() {
                 onClick={() => setMobilePhone('right')}
               >
                 <div className="phone-frame">
-                  <div className="phone-island">
-                    <span className="island-lens" />
-                  </div>
                   <img src="/right-image.jpg" alt="Live station map" className="phone-screen-img" />
                 </div>
               </div>
