@@ -19,7 +19,9 @@ import {
   Sparkles,
   Maximize2,
   CheckCircle2,
-  Flame
+  Flame,
+  Download,
+  Clock
 } from 'lucide-react';
 import './App.css';
 
@@ -72,6 +74,7 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+  const [playStoreModalOpen, setPlayStoreModalOpen] = useState(false);
 
   // Scroll header styling
   useEffect(() => {
@@ -101,9 +104,18 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleDownloadAlert = (platform: string) => {
-    alert(`Demo Mode: Starting download for ${platform}.`);
-  };
+  // Close modals on Escape key
+  useEffect(() => {
+    if (!playStoreModalOpen && !lightbox) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPlayStoreModalOpen(false);
+        setLightbox(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [playStoreModalOpen, lightbox]);
 
   // Symmetrical circular positioning helper (-2, -1, 0, 1, 2)
   const getRelativePosition = (idx: number, active: number, total: number) => {
@@ -215,7 +227,7 @@ function App() {
             {/* Google Play */}
             <button 
               className="store-pill-btn"
-              onClick={() => handleDownloadAlert('Google Play Store')}
+              onClick={() => setPlayStoreModalOpen(true)}
               aria-label="Get it on Google Play"
             >
               <div className="store-pill-icon">
@@ -232,20 +244,21 @@ function App() {
               </div>
             </button>
 
-            {/* Apple App Store / Direct APK */}
-            <button 
+            {/* Android Direct APK */}
+            <a 
+              href="/pumpq_v0.4.apk"
+              download="pumpq_v0.4.apk"
               className="store-pill-btn"
-              onClick={() => handleDownloadAlert('Android Direct APK')}
-              aria-label="Download on the App Store or Direct APK"
+              aria-label="Download Direct APK v0.4"
             >
               <div className="store-pill-icon">
                 <Smartphone size={22} />
               </div>
               <div className="store-pill-text">
                 <span className="store-pill-sub">DOWNLOAD THE</span>
-                <span className="store-pill-main">Direct APK (v1.2)</span>
+                <span className="store-pill-main">Direct APK (v0.4)</span>
               </div>
-            </button>
+            </a>
           </div>
 
           {/* =========================================
@@ -725,20 +738,21 @@ function App() {
 
               {/* Action buttons */}
               <div className="cta-buttons-row">
-                <button 
+                <a 
+                  href="/pumpq_v0.4.apk"
+                  download="pumpq_v0.4.apk"
                   className="cta-store-button primary-light"
-                  onClick={() => handleDownloadAlert('Android Direct APK')}
                 >
                   <Smartphone size={20} />
                   <div className="cta-btn-text">
                     <span className="btn-label-small">DIRECT APK</span>
-                    <span className="btn-label-large">Download v1.2.4</span>
+                    <span className="btn-label-large">Download v0.4</span>
                   </div>
-                </button>
+                </a>
 
                 <button 
                   className="cta-store-button"
-                  onClick={() => handleDownloadAlert('Google Play Store')}
+                  onClick={() => setPlayStoreModalOpen(true)}
                 >
                   <svg className="google-play-svg" viewBox="0 0 512 512" fill="currentColor">
                     <path fill="#4285F4" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z" />
@@ -820,6 +834,89 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {/* Google Play Store Processing Dialog */}
+      {playStoreModalOpen && (
+        <div
+          className="dialog-overlay"
+          onClick={() => setPlayStoreModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="playstore-dialog-title"
+        >
+          <div className="dialog-card" onClick={(e) => e.stopPropagation()}>
+            <div className="dialog-header-glow" />
+
+            <button
+              className="dialog-close-btn"
+              onClick={() => setPlayStoreModalOpen(false)}
+              aria-label="Close dialog"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="dialog-icon-badge">
+              <svg viewBox="0 0 512 512" fill="currentColor" className="dialog-play-svg">
+                <path fill="#4285F4" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z" />
+                <path fill="#34A853" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z" />
+                <path fill="#FBBC05" d="M472.2 225.6l-58 33.3 60.1-60.1c11.9 6.8 18.2 16.2 18.2 26.8c.2.1.2 0 0 0z" />
+                <path fill="#EA4335" d="M104.6 499l220.7-221.3 60.1 60.1L104.6 499z" />
+              </svg>
+            </div>
+
+            <span className="dialog-status-pill">
+              <span className="dialog-pulse-dot" />
+              <span>Upload In Progress</span>
+            </span>
+
+            <h3 id="playstore-dialog-title" className="dialog-title">
+              Not Yet on Google Play Store
+            </h3>
+
+            <p className="dialog-message">
+              We don&apos;t have a Google Play Store download available yet &mdash; our team is still
+              working on uploading and processing PumpQ for Play Store release. In the meantime, you
+              can install the app right now via our official Direct APK.
+            </p>
+
+            <div className="dialog-status-box">
+              <div className="dialog-status-row">
+                <span className="dialog-status-label">
+                  <Clock size={14} className="dialog-icon-pending" />
+                  <span>Google Play Store</span>
+                </span>
+                <span className="dialog-tag-pending">Processing</span>
+              </div>
+              <div className="dialog-status-divider" />
+              <div className="dialog-status-row">
+                <span className="dialog-status-label">
+                  <CheckCircle2 size={14} className="dialog-icon-ready" />
+                  <span>Android Direct APK</span>
+                </span>
+                <span className="dialog-tag-ready">v0.4 Ready</span>
+              </div>
+            </div>
+
+            <div className="dialog-actions">
+              <a
+                href="/pumpq_v0.4.apk"
+                download="pumpq_v0.4.apk"
+                className="dialog-btn-primary"
+                onClick={() => setPlayStoreModalOpen(false)}
+              >
+                <Download size={17} />
+                <span>Download Direct APK (v0.4)</span>
+              </a>
+              <button
+                className="dialog-btn-secondary"
+                onClick={() => setPlayStoreModalOpen(false)}
+              >
+                Got it, Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Lightbox Modal */}
       {lightbox && (
