@@ -481,7 +481,7 @@
    3. FEATURES — CLEAN APPLE HARDWARE GALLERY
    ========================================================================== */
 .features {
-  padding: 72px 0 104px;
+  padding: 72px 0 36px;
   background: var(--bg-cream);
 }
 
@@ -622,7 +622,155 @@
 }
 
 /* ==========================================================================
-   4. DOWNLOAD FINALE (WITH MASCOT)
+   4. HOW IT WORKS — 4-STEP TIMELINE & PARTNER NOTE
+   ========================================================================== */
+.steps-section {
+  padding: 20px 0 104px;
+  background: var(--bg-cream);
+}
+
+.steps-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  padding: 84px 60px 44px;
+}
+
+.steps-heading {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.steps-timeline {
+  position: relative;
+}
+
+.steps-timeline::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  background: rgba(232, 111, 56, 0.36);
+  z-index: 0;
+}
+
+.steps-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 28px;
+  align-items: start;
+}
+
+.step-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.step-node {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-orange);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.step-copy {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+  color: var(--text-dark);
+  max-width: 210px;
+}
+
+.step-end-col {
+  display: flex;
+  align-items: center;
+}
+
+.step-end-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: #FCE1D4;
+  color: #C4511C;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.partner-note {
+  margin-top: 56px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.partner-note-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.partner-note-title {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.partner-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--primary-orange);
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.partner-email-link:hover {
+  opacity: 0.78;
+}
+
+.partner-email-link svg {
+  transition: transform 0.2s ease;
+}
+
+.partner-email-link:hover svg {
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   5. DOWNLOAD FINALE (WITH MASCOT)
    ========================================================================== */
 .download-section {
   padding: 96px 0 112px;
@@ -955,6 +1103,14 @@
     padding: 40px 32px 0;
     min-height: auto;
   }
+
+  .steps-card {
+    padding: 64px 36px 38px;
+  }
+
+  .steps-grid {
+    gap: 18px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1013,7 +1169,57 @@
   }
 
   .features {
-    padding: 56px 0 72px;
+    padding: 56px 0 24px;
+  }
+
+  .steps-section {
+    padding: 16px 0 72px;
+  }
+
+  .steps-card {
+    padding: 48px 28px 32px;
+  }
+
+  .steps-heading {
+    margin-bottom: 40px;
+  }
+
+  .steps-timeline::before {
+    top: 14px;
+    bottom: 14px;
+    left: 13.5px;
+    right: auto;
+    width: 1.5px;
+    height: auto;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .step-col {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .step-node {
+    margin-bottom: 0;
+  }
+
+  .step-copy {
+    max-width: none;
+    padding-top: 3px;
+  }
+
+  .step-end-col {
+    padding-left: 0;
+  }
+
+  .partner-note {
+    margin-top: 40px;
+    gap: 14px;
   }
 
   .download-section {

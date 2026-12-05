@@ -67,6 +67,7 @@ function App() {
           <nav className="nav-links" aria-label="Primary">
             <a href="#overview" className="nav-link">Overview</a>
             <a href="#features" className="nav-link">Features</a>
+            <a href="#how-it-works" className="nav-link">How it works</a>
             <a href="#download" className="nav-link">Download</a>
           </nav>
 
@@ -93,6 +94,7 @@ function App() {
           <div className="nav-mobile-sheet">
             <a href="#overview" onClick={() => setMobileMenuOpen(false)}>Overview</a>
             <a href="#features" onClick={() => setMobileMenuOpen(false)}>Features</a>
+            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>How it works</a>
             <a href="#download" onClick={() => setMobileMenuOpen(false)}>Download</a>
             <a
               href="/pumpq_v0.4.apk"
@@ -251,6 +253,62 @@ function App() {
                 </div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================
+          HOW IT WORKS — 4-STEP TIMELINE & PARTNER NOTE
+          ========================================= */}
+      <section id="how-it-works" className="steps-section">
+        <div className="container">
+          <div className="steps-card reveal">
+            <h2 className="steps-heading">
+              How PumpQ works
+              <br />
+              in 4 steps:
+            </h2>
+
+            <div className="steps-timeline">
+              <div className="steps-grid">
+                <div className="step-col">
+                  <span className="step-node">1</span>
+                  <p className="step-copy">Select your preferred station and fuel type.</p>
+                </div>
+
+                <div className="step-col">
+                  <span className="step-node">2</span>
+                  <p className="step-copy">Pay seamlessly in the app or at the station.</p>
+                </div>
+
+                <div className="step-col">
+                  <span className="step-node">3</span>
+                  <p className="step-copy">Get your instant QR code right on screen.</p>
+                </div>
+
+                <div className="step-col">
+                  <span className="step-node">4</span>
+                  <p className="step-copy">Scan the QR code at the station and fuel instantly.</p>
+                </div>
+
+                <div className="step-end-col">
+                  <span className="step-end-pill">Fueled</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="partner-note">
+              <div className="partner-note-text">
+                <span className="partner-note-title">For gas stations &amp; business partners.</span>{' '}
+                <span className="partner-note-body">
+                  PumpQ bridges the gap between vehicle owners and gas stations. Want to partner with us? Send us a message at
+                </span>
+              </div>
+              <a href="mailto:pumpq@gmail.com" className="partner-email-link">
+                <span>pumpq@gmail.com</span>
+                <ChevronRight size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
