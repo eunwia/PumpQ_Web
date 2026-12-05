@@ -273,22 +273,62 @@ function App() {
               <div className="steps-grid">
                 <div className="step-col">
                   <span className="step-node">1</span>
-                  <p className="step-copy">Select your preferred station and fuel type.</p>
+                  <div className="step-body">
+                    <div className="step-media">
+                      <img
+                        src="/step-1-select.gif"
+                        alt="Selecting a nearby gas station and fuel type"
+                        className="step-gif"
+                        loading="lazy"
+                      />
+                    </div>
+                    <p className="step-copy">Select your preferred station and fuel type.</p>
+                  </div>
                 </div>
 
                 <div className="step-col">
                   <span className="step-node">2</span>
-                  <p className="step-copy">Pay seamlessly in the app or at the station.</p>
+                  <div className="step-body">
+                    <div className="step-media">
+                      <img
+                        src="/step-2-pay.gif"
+                        alt="Paying in the PumpQ app or at the station"
+                        className="step-gif"
+                        loading="lazy"
+                      />
+                    </div>
+                    <p className="step-copy">Pay seamlessly in the app or at the station.</p>
+                  </div>
                 </div>
 
                 <div className="step-col">
                   <span className="step-node">3</span>
-                  <p className="step-copy">Get your instant QR code right on screen.</p>
+                  <div className="step-body">
+                    <div className="step-media">
+                      <img
+                        src="/step-3-qr.gif"
+                        alt="Receiving an instant PumpQ QR pass"
+                        className="step-gif"
+                        loading="lazy"
+                      />
+                    </div>
+                    <p className="step-copy">Get your instant QR code right on screen.</p>
+                  </div>
                 </div>
 
                 <div className="step-col">
                   <span className="step-node">4</span>
-                  <p className="step-copy">Scan the QR code at the station and fuel instantly.</p>
+                  <div className="step-body">
+                    <div className="step-media">
+                      <img
+                        src="/step-4-fuel.gif"
+                        alt="Scanning QR code at the station and fueling instantly"
+                        className="step-gif"
+                        loading="lazy"
+                      />
+                    </div>
+                    <p className="step-copy">Scan the QR code at the station and fuel instantly.</p>
+                  </div>
                 </div>
 
                 <div className="step-end-col">
