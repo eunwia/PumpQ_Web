@@ -1,57 +1,45 @@
-/* Custom Fonts & Base Variables */
 :root {
-  /* Brand Palette */
+  /* PumpQ Brand Palette */
   --primary-orange: #E86F38;
-  --primary-orange-hover: #D65A24;
-  --primary-orange-light: #FFF5EE;
-  --primary-orange-border: #FFD4C2;
-  --primary-orange-glow: rgba(232, 111, 56, 0.25);
-  
+  --primary-orange-hover: #D65D26;
+  --primary-orange-soft: rgba(232, 111, 56, 0.1);
+
   --bg-cream: #FCFAF7;
-  --bg-white: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F6F3EE;
-  
-  --text-dark: #121316;
-  --text-body: #4A4642;
-  --text-muted: #736E67;
-  --text-light: #9B958E;
-  
-  --accent-grey: #DFDCD6;
-  --accent-light: #F3F0EB;
-  --border-color: #EFEAE3;
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-active: rgba(232, 111, 56, 0.35);
+  --bg-surface: #FFFFFF;
+  --bg-stone: #F3EFE8;
+  --bg-dark: #111113;
 
-  --shadow-xs: 0 1px 2px rgba(18, 19, 22, 0.04);
-  --shadow-sm: 0 4px 12px rgba(18, 19, 22, 0.05);
-  --shadow-md: 0 12px 32px rgba(18, 19, 22, 0.07);
-  --shadow-lg: 0 24px 60px rgba(18, 19, 22, 0.09);
-  --shadow-pill: 0 8px 24px -4px rgba(18, 19, 22, 0.06), 0 2px 6px -1px rgba(18, 19, 22, 0.03);
-  --shadow-orange: 0 12px 28px rgba(232, 111, 56, 0.28);
-  
-  /* Typography */
-  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --text-dark: #1D1D1F;
+  --text-body: #424245;
+  --text-muted: #6E6E73;
+  --text-light: #86868B;
 
-  /* Layout */
-  --container-width: 1180px;
+  --hairline: rgba(29, 29, 31, 0.08);
+  --hairline-strong: rgba(29, 29, 31, 0.14);
+
+  /* Apple San Francisco Font Stack */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --container-width: 1120px;
 }
 
-/* Reset and Base Styles */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   background-color: var(--bg-cream);
-  color: var(--text-body);
-  font-family: var(--font-family);
+  color: var(--text-dark);
+  font-family: var(--font-text);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
@@ -63,26 +51,28 @@ html, body {
   width: 100%;
 }
 
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-family);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
   color: var(--text-dark);
-  font-weight: 800;
-  line-height: 1.15;
+  font-weight: 600;
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 button {
-  font-family: var(--font-family);
+  font-family: inherit;
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -90,27 +80,7 @@ button {
   padding: 0 24px;
 }
 
-/* Selection color */
 ::selection {
   background: rgba(232, 111, 56, 0.2);
   color: var(--text-dark);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-cream);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #D9D3CA;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #C4BCB1;
 }
