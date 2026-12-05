@@ -155,18 +155,20 @@
 }
 
 .hero-header {
-  max-width: 720px;
+  width: 100%;
+  max-width: 980px;
   margin: 0 auto 40px;
   animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(42px, 5.4vw, 68px);
+  font-size: clamp(26px, 5.2vw, 68px);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.04em;
   color: var(--text-dark);
+  white-space: nowrap;
   margin-bottom: 14px;
 }
 
