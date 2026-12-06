@@ -1,8 +1,22 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronRight, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, Moon, Sun, X } from 'lucide-react';
 import './App.css';
 
 type PhoneSlot = 'left' | 'center' | 'right';
+type Theme = 'light' | 'dark';
+
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light';
+  const attr = document.documentElement.getAttribute('data-theme');
+  if (attr === 'dark' || attr === 'light') return attr;
+  try {
+    const saved = window.localStorage.getItem('pumpq-theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage access issues
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 function GooglePlayIcon({ className }: { className?: string }) {
   return (
@@ -17,6 +31,7 @@ function GooglePlayIcon({ className }: { className?: string }) {
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobilePhone, setMobilePhone] = useState<PhoneSlot>('center');
   const [playStoreModalOpen, setPlayStoreModalOpen] = useState(false);
@@ -55,6 +70,37 @@ function App() {
         window.clearTimeout(closeTimerRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemThemeChange = (e: MediaQueryListEvent) => {
+      try {
+        const saved = window.localStorage.getItem('pumpq-theme');
+        if (saved === 'dark' || saved === 'light') return;
+      } catch {
+        // Ignore storage access issues
+      }
+      setTheme(e.matches ? 'dark' : 'light');
+    };
+    media.addEventListener('change', onSystemThemeChange);
+    return () => media.removeEventListener('change', onSystemThemeChange);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem('pumpq-theme', next);
+      } catch {
+        // Ignore storage access issues
+      }
+      return next;
+    });
   }, []);
 
   useEffect(() => {
@@ -108,6 +154,16 @@ function App() {
           </nav>
 
           <div className="nav-right">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+
             <a
               href="/pumpq_v0.4.apk"
               download="pumpq_v0.4.apk"

@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* PumpQ Brand Palette */
   --primary-orange: #E86F38;
   --primary-orange-hover: #D65D26;
@@ -17,11 +19,39 @@
   --hairline: rgba(29, 29, 31, 0.08);
   --hairline-strong: rgba(29, 29, 31, 0.14);
 
+  --fill-subtle: rgba(29, 29, 31, 0.06);
+  --fill-subtle-hover: rgba(29, 29, 31, 0.11);
+
   /* Apple San Francisco Font Stack */
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   --container-width: 1120px;
+}
+
+/* Warm Low-Glare Dark Mode (reduces night-time eye strain) */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary-orange: #EA7640;
+  --primary-orange-hover: #F28450;
+  --primary-orange-soft: rgba(234, 118, 64, 0.16);
+
+  --bg-cream: #121214;
+  --bg-surface: #1B1B1F;
+  --bg-stone: #22201E;
+  --bg-dark: #161619;
+
+  --text-dark: #F2EFE9;
+  --text-body: #C9C5BE;
+  --text-muted: #9A9690;
+  --text-light: #78746F;
+
+  --hairline: rgba(255, 250, 242, 0.09);
+  --hairline-strong: rgba(255, 250, 242, 0.16);
+
+  --fill-subtle: rgba(255, 250, 242, 0.09);
+  --fill-subtle-hover: rgba(255, 250, 242, 0.15);
 }
 
 * {
@@ -42,6 +72,7 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
 
 #root {
