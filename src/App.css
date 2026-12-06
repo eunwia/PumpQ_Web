@@ -901,7 +901,13 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow: hidden;
   animation: fadeIn 0.2s ease;
+}
+
+.dialog-overlay.is-closing {
+  pointer-events: none;
+  animation: overlayFadeOut 0.48s cubic-bezier(0.32, 0, 0.67, 1) forwards;
 }
 
 .dialog-card {
@@ -915,7 +921,13 @@
   box-shadow:
     0 32px 64px -16px rgba(0, 0, 0, 0.28),
     0 0 0 1px rgba(0, 0, 0, 0.06);
+  transform-origin: 50% 50%;
   animation: sheetIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dialog-card.is-closing {
+  will-change: transform, opacity, filter;
+  animation: macGenieMinimize 0.5s linear forwards;
 }
 
 .dialog-close-btn {
@@ -1088,6 +1100,69 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlayFadeOut {
+  0% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* macOS Genie Minimize — bottom pinches into a 3D funnel and swoops down to the Dock */
+@keyframes macGenieMinimize {
+  0% {
+    transform: translate3d(0, 0, 0) perspective(460px) rotateX(0deg) scale3d(1, 1, 1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  15% {
+    transform: translate3d(0, 1.5vh, 0) perspective(460px) rotateX(-22deg) scale3d(0.82, 1.04, 1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  30% {
+    transform: translate3d(0, 6.5vh, 0) perspective(460px) rotateX(-36deg) scale3d(0.60, 1.05, 1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  45% {
+    transform: translate3d(0, 15.5vh, 0) perspective(460px) rotateX(-44deg) scale3d(0.38, 0.96, 1);
+    opacity: 0.98;
+    filter: blur(0px);
+  }
+  60% {
+    transform: translate3d(0, 28vh, 0) perspective(460px) rotateX(-50deg) scale3d(0.21, 0.78, 1);
+    opacity: 0.92;
+    filter: blur(0.4px);
+  }
+  75% {
+    transform: translate3d(0, 41.5vh, 0) perspective(460px) rotateX(-54deg) scale3d(0.10, 0.52, 1);
+    opacity: 0.72;
+    filter: blur(0.9px);
+  }
+  90% {
+    transform: translate3d(0, 52vh, 0) perspective(460px) rotateX(-56deg) scale3d(0.04, 0.22, 1);
+    opacity: 0.32;
+    filter: blur(1.5px);
+  }
+  100% {
+    transform: translate3d(0, 58vh, 0) perspective(460px) rotateX(-58deg) scale3d(0.01, 0.04, 1);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-overlay.is-closing,
+  .dialog-card.is-closing {
+    animation: overlayFadeOut 0.18s ease forwards;
   }
 }
 

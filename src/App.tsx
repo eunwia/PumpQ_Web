@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import './App.css';
 
@@ -20,6 +20,42 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobilePhone, setMobilePhone] = useState<PhoneSlot>('center');
   const [playStoreModalOpen, setPlayStoreModalOpen] = useState(false);
+  const [playStoreModalClosing, setPlayStoreModalClosing] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const finishClosePlayStoreModal = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setPlayStoreModalOpen(false);
+    setPlayStoreModalClosing(false);
+  }, []);
+
+  const openPlayStoreModal = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setPlayStoreModalClosing(false);
+    setPlayStoreModalOpen(true);
+  }, []);
+
+  const closePlayStoreModal = useCallback(() => {
+    if (!playStoreModalOpen || playStoreModalClosing) return;
+    setPlayStoreModalClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      finishClosePlayStoreModal();
+    }, 540);
+  }, [playStoreModalOpen, playStoreModalClosing, finishClosePlayStoreModal]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -45,13 +81,13 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!playStoreModalOpen) return;
+    if (!playStoreModalOpen || playStoreModalClosing) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPlayStoreModalOpen(false);
+      if (e.key === 'Escape') closePlayStoreModal();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [playStoreModalOpen]);
+  }, [playStoreModalOpen, playStoreModalClosing, closePlayStoreModal]);
 
   return (
     <div className="page">
@@ -130,7 +166,7 @@ function App() {
 
               <button
                 className="btn-link"
-                onClick={() => setPlayStoreModalOpen(true)}
+                onClick={openPlayStoreModal}
               >
                 <GooglePlayIcon className="btn-play-icon" />
                 <span>Google Play</span>
@@ -372,7 +408,7 @@ function App() {
             </a>
             <button
               className="btn-secondary"
-              onClick={() => setPlayStoreModalOpen(true)}
+              onClick={openPlayStoreModal}
             >
               <GooglePlayIcon className="btn-play-icon" />
               <span>Google Play</span>
@@ -408,16 +444,24 @@ function App() {
           ========================================= */}
       {playStoreModalOpen && (
         <div
-          className="dialog-overlay"
-          onClick={() => setPlayStoreModalOpen(false)}
+          className={`dialog-overlay ${playStoreModalClosing ? 'is-closing' : ''}`}
+          onClick={closePlayStoreModal}
           role="dialog"
           aria-modal="true"
           aria-labelledby="playstore-dialog-title"
         >
-          <div className="dialog-card" onClick={(e) => e.stopPropagation()}>
+          <div
+            className={`dialog-card ${playStoreModalClosing ? 'is-closing' : ''}`}
+            onClick={(e) => e.stopPropagation()}
+            onAnimationEnd={(e) => {
+              if (e.target === e.currentTarget && playStoreModalClosing) {
+                finishClosePlayStoreModal();
+              }
+            }}
+          >
             <button
               className="dialog-close-btn"
-              onClick={() => setPlayStoreModalOpen(false)}
+              onClick={closePlayStoreModal}
               aria-label="Close dialog"
             >
               <X size={16} />
@@ -454,13 +498,13 @@ function App() {
                 href="/pumpq_v0.4.apk"
                 download="pumpq_v0.4.apk"
                 className="dialog-btn-primary"
-                onClick={() => setPlayStoreModalOpen(false)}
+                onClick={closePlayStoreModal}
               >
                 Download APK (v0.4)
               </a>
               <button
                 className="dialog-btn-secondary"
-                onClick={() => setPlayStoreModalOpen(false)}
+                onClick={closePlayStoreModal}
               >
                 Close
               </button>
